@@ -3,24 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bookmark</title>
+    <title>Login</title>
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Righteous&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap"
       rel="stylesheet"
     />
     <!--  -->
@@ -29,64 +17,22 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <section class=" py-5">
-      <div class="container">
-        <h1 class="text-center position-relative py-2 z-0">Bookmarker</h1>
-        <h2 class="text-center my-4">
-          <i class="fas fa-bookmark me-2"></i>Bookmark your favorite sites<i
-            class="fas fa-bookmark ms-2"
-          ></i>
-        </h2>
-        <div class="mb-3">
-          <label for="siteName" class="form-label">
-            <i class="fas fa-book me-1"></i> Site Name</label
-          >
-          <input
-            type="text"
-            class="form-control"
-            id="siteName"
-            placeholder="Bookmark Name"
-            oninput="validateInputs(this)"
-          />
-          <div class="alert alert-danger d-none" role="alert">
- Site name must contain at least 3 characters
-</div>
-        </div>
-        <div class="mb-3">
-          <label for="siteUrl" class="form-label"
-            ><i class="fas fa-link me-2"></i>siteUrl</label
-          >
-          <input
-            type="text"
-            class="form-control"
-            id="siteUrl"
-            placeholder="Website URL"
-            oninput="validateInputs(this)"
-          />
-          <div class="alert alert-danger d-none" role="alert">
- Enter a valid URL
-</div>
-        </div>
-        <div class="d-flex justify-content-center div-btn">
-          <button type="submit" id="submitBtn" class="btn btn-danger mb-3 px-5" onclick="add()" disabled>Submit</button>
-        </div>
-      </div>
 
-      <table class="table mt-5  m-auto text-center">
-  <thead>
-    <tr>
-      <th scope="col">index</th>
-      <th scope="col">Website Name</th>
-      <th scope="col">Visit</th>
-      <th scope="col">Delete</th>
-    </tr>
-  </thead>
-<tbody id="displaySites">
 
-</tbody>
-   
-</table>
-    </section>
+<section class=" vh-100">
+<div class="container d-flex justify-content-center">
+    <div class="login-card w-75  p-5 text-center mt-5">
+    <h1>Smart Login System</h1>
+      <input id="emailLogin" type="email" class="form-control mt-5 mb-3" placeholder="Enter Your Email">
+  <input id="passLogin" type="password" class="form-control mb-4"  placeholder="Enter Your Password">
+  <p id="incorrect"></p>
+<button id="login" class="btn btn-outline-info w-100 my-3" onclick="loginUser()">Login</button>
+  <span class="text-white">Don’t have an account?<a href="./sign.html" class="ms-1">Sign Up</a></span>
+  </div>
+</div>
+</section>
+
+
 
     <script src="./js/main.js"></script>
     <script src="./js/bootstrap.bundle.min.js"></script>

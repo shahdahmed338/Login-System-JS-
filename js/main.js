@@ -1,110 +1,94 @@
-var siteNameInput = document.getElementById("siteName");
-var siteUrlInput = document.getElementById("siteUrl");
-var submitBtn=document.getElementById("submitBtn");
-var allSites = [];
+//signup variable
+var nameSign = document.getElementById("nameSign");
+var emailSign = document.getElementById("emailSign");
+var passSign = document.getElementById("passSign");
+var signUp = document.getElementById("signUp");
+var inputRequire = document.querySelector(".inputRequire");
+//login variable
+var emailLogin = document.getElementById("emailLogin");
+var passLogin = document.getElementById("passLogin");
+var login = document.getElementById("login");
+var allUsers = [];
 
-// regex
-var regex={
-    siteName:{
-        value:/^[A-Za-z]{3,}$/,
-        isValid: false
-    },
-    siteUrl:{
-        value:/^(https?:\/\/)?(www\.)?[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})$/,
-        isValid:false
-    }
-
+if (localStorage.getItem("users") !== null) {
+  allUsers = JSON.parse(localStorage.getItem("users"));
 }
 
-if(localStorage.getItem("bookmarks")!==null){
-    allSites=JSON.parse(localStorage.getItem("bookmarks"));
-     display();
+function signUpUser() {
+      var user = {
+    name: nameSign.value,
+    email: emailSign.value,
+    password: passSign.value,
+  };
+  if (nameSign.value == "" || emailSign.value == "" || passSign.value == "") {
+    document.getElementById("exist").innerHTML =
+      '<p class="text-danger text-center  mb-3 inputRequire"> All Inputs is Required</p>';
+    return;
+  }
+  if (isEmailExist() == false) {
+    document.getElementById("exist").innerHTML =
+      '<p class="text-danger text-center  mb-3 inputRequire">email already exists</p>';
+  }
+
+else{
+      allUsers.push(user);
+  console.log(allUsers);
+  localStorage.setItem("users", JSON.stringify(allUsers));
+   document.getElementById("exist").innerHTML =
+      '<p class="text-success text-center  mb-3 inputRequire">Success</p>';
 }
-
-//add
-
-function add() {
-    var site = {
-        siteName: siteNameInput.value,
-        siteUrl: siteUrlInput.value,
-    };
-    allSites.push(site);
-    localStorage.setItem("bookmarks",JSON.stringify(allSites)); 
-    display();
-    clearInputs();
   
 }
 
-//clear
-function clearInputs() {
-    siteNameInput.value = null;
-    siteUrlInput.value = null;
-}
-//display
-function display() {
-    var cartona = "";
-    for (var i = 0; i < allSites.length; i++) {
-        cartona += `
-          <tr>  
-      <th scope="row">${i + 1}</th>
-      <td>${allSites[i].siteName}</td>
-      <td><button class="btn btn-success"onclick="visitBtn(${i})"><i class="fas fa-eye me-2"></i>Visit</button></td>
-      <td><button class="btn btn-danger"onclick="deleteBtn(${i})" ><i class="fas fa-trash-alt me-2"></i>Delete</button></td>
-    </tr>
-   
- `;
+
+////////////////////login
+
+// check email exist
+function isEmailExist() {
+  for (var i = 0; i < allUsers.length; i++) {
+    if (emailSign.value == allUsers[i].email) {
+      return false;
     }
-    document.getElementById("displaySites").innerHTML = cartona;
+  }
 }
-
-// deletebtn
-function deleteBtn(index){
-   allSites.splice(index,1);
-  localStorage.setItem("bookmarks",JSON.stringify(allSites)); 
-  display();
+// welcome user
+var userName=localStorage.getItem('userName');
+if(userName){
+document.getElementById('welcome').innerHTML="Welcome  "+ userName;
 }
+//for check inputs is empty or not
+function isLoginEmpty() {
 
-//visit
-function visitBtn(index){
-var url=allSites[index].siteUrl;
-if (!url.startsWith("http://") && !url.startsWith("https://")) {
-  url = "https://" + url;
+    if (emailLogin.value == "" || passLogin.value == "") {
+        return false
+    } else {
+        return true
+    }
 }
-window.open(url,"_blank") ///
-   
-}
-
- //Regex
- function validateInputs(element){
-if(regex[element.id].value.test(element.value)){
-    element.classList.add("is-valid");
-    element.classList.remove("is-invalid") ;
-    element.nextElementSibling.classList.replace("d-block","d-none");
-   regex[element.id].isValid=true;
-    
-}
-else{
-  element.classList.add("is-invalid") ;
-   element.classList.remove("is-valid");
-element.nextElementSibling.classList.replace("d-none","d-block");
- regex[element.id].isValid=false;
-
-}
-if(element.value==""){
-     element.classList.remove("is-invalid") ;
-     element.nextElementSibling.classList.replace("d-block","d-none"); 
-}
-toggleSubmitBtn();
- }
-
-
-
- function toggleSubmitBtn(){
-    if( regex.siteName.isValid==true&&regex.siteUrl.isValid==true){
-submitBtn.disabled=false;
+function loginUser() {
+      if (isLoginEmpty() == false) {
+        document.getElementById('incorrect').innerHTML = '<p class="text-danger m-3">All inputs is required</p>'
+        return false
+    }
+  for (var i = 0; i < allUsers.length; i++) {
+    if ( emailLogin.value == allUsers[i].email && passLogin.value == allUsers[i].password ) {
+localStorage.setItem('userName',allUsers[i].name);
+ window.location.href = "home.html";
     }
     else{
-       submitBtn.disabled=true;
-
+ document.getElementById('incorrect').innerHTML = '<p class="text-danger m-3">Invalid email or password </p>'
+ 
     }
- }
+   
+  }
+}
+
+//log out
+function logOut(){
+    localStorage.removeItem('userName');
+     window.location.href = "index.html";
+}
+
+
+
+
